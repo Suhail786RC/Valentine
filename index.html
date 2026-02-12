@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Invitation 💌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Dancing+Script:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --soft-pink: #fce4ec;
+            --mid-pink: #f8bbd0;
+            --deep-rose: #d81b60;
+            --gold: #d4af37;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Romantic Gradient Background */
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* CSS Floating Hearts Background Layer */
+        .bg-heart {
+            position: absolute;
+            color: rgba(216, 27, 96, 0.15);
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: floatBackground 10s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatBackground {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 2.5rem 1.5rem;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            max-width: 380px;
+            width: 85%;
+            z-index: 10;
+        }
+
+        .media-wrapper {
+            width: 100%;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .display-media {
+            max-width: 100%;
+            height: 250px;
+            object-fit: contain;
+            border-radius: 20px;
+            filter: drop-shadow(0 8px 15px rgba(0,0,0,0.1));
+        }
+
+        .heart-pop {
+            position: absolute;
+            font-size: 2rem;
+            top: 10%;
+            opacity: 0;
+            z-index: 20;
+        }
+
+        .animate-heart {
+            animation: heartFloat 2s ease-out infinite;
+        }
+
+        @keyframes heartFloat {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-50px) scale(1.2); opacity: 0; }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--deep-rose);
+            font-size: 2.2rem;
+            margin: 0 0 15px 0;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka', cursive;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, var(--deep-rose), #ff4081);
+            color: white;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        #noBtn {
+            background: white;
+            color: var(--deep-rose);
+            border: 1px solid var(--deep-rose);
+            position: absolute;
+            left: 55%;
+        }
+
+        .invitation-card {
+            border: 1px solid var(--gold);
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.4);
+            margin-top: 15px;
+        }
+
+        .invitation-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--deep-rose);
+            margin: 0 0 10px 0;
+        }
+
+        .detail-row {
+            margin: 10px 0;
+            font-size: 0.95rem;
+            color: #444;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 5px;
+            text-align: left;
+        }
+
+        .detail-row b {
+            color: var(--deep-rose);
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            display: block;
+        }
+
+        .hidden { display: none; }
+        .fade-in { animation: popIn 0.6s ease-out forwards; }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container">
+        <div id="askContainer">
+            <div class="media-wrapper">
+                <img class="display-media" src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXQ4NmtqZzB3bm56azZ2bWpsNTRmZnE5b3JpYnlidXp0cm9mciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/qUIm5wu6LAAog/giphy.webp" alt="Pleading">
+            </div>
+            <h1>Will you be my Valentine?</h1>
+            <div class="btn-container">
+                <button id="yesBtn">Yes! 🥰</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="successContainer" class="hidden">
+            <div class="media-wrapper">
+                <div id="cocoHeart" class="heart-pop">💖</div>
+                <img class="display-media" src="coco.jpg" alt="Coco the Cat">
+            </div>
+            
+            <div class="invitation-card">
+                <h2>Valentine's Invitation</h2>
+                <div class="detail-row"><b>Guest of Honor</b> Just you (Coco's jealous!)</div>
+                <div class="detail-row"><b>Location</b> Ozzy's at the Monarch</div>
+                <div class="detail-row"><b>Time</b> 14:30 PM</div>
+                <div class="detail-row" style="border:none;">
+                    <b>Dress Code</b> Semi-Formal
+                    <p style="font-size: 0.75rem; font-style: italic; color: #888; margin-top: 5px;">(I'll be wearing brown!)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const askContainer = document.getElementById('askContainer');
+        const successContainer = document.getElementById('successContainer');
+        const cocoHeart = document.getElementById('cocoHeart');
+
+        const noTexts = ["No", "Are you sure?", "Coco says no!", "Think again!", "Wrong one!", "Hehe, nope!"];
+        let textIndex = 0;
+
+        const moveButton = () => {
+            textIndex = (textIndex + 1) % noTexts.length;
+            noBtn.innerText = noTexts[textIndex];
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+        yesBtn.addEventListener('click', () => {
+            askContainer.classList.add('hidden');
+            successContainer.classList.remove('hidden');
+            successContainer.classList.add('fade-in');
+            cocoHeart.classList.add('animate-heart');
+            
+            const end = Date.now() + 4000;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 60, origin: { x: 0 }, colors: ['#d81b60', '#fce4ec', '#d4af37'] });
+                confetti({ particleCount: 5, angle: 120, spread: 60, origin: { x: 1 }, colors: ['#d81b60', '#fce4ec', '#d4af37'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        });
+    </script>
+</body>
+</html>
